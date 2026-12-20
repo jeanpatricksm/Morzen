@@ -12,11 +12,11 @@ Guia para agentes que trabalham neste repositório. Leia antes de mexer no visua
 - `npm run dev` / `npm run build` (gera `dist/`: HTML pré-renderizado por rota + sitemap, robots, 404.html e imagens OG via `scripts/postbuild.mjs`).
 - Preact 11: estilos inline numéricos NÃO ganham "px" automático e atributos SVG vão em kebab-case (`text-anchor`, `font-size`).
 - Rotas: `/` (home), `/new_project` (formulário em 5 etapas), `/servicos/:slug`, 404.
-- Mocks de referência do redesign ficam em `mocks/` (o aprovado é `mocks/mock-03-colagem.html` + `mocks/mock-03-form.html`).
+- Mocks de referência ficam em `mocks/`. A home atual segue a "Versão 2" aprovada no canvas do Claude Design (dez/2026); o formulário segue `mocks/mock-03-form.html`.
 
 ## Direção visual aprovada (redesign 2026)
 
-Estilo "colagem editorial": mistura de tipografia condensada gigante, blocos isométricos, gradientes granulados, serifa fina e grid editorial.
+Home (V2, dez/2026): hero com céu de nuvens animadas (WebGL) e vidro líquido; página majoritariamente clara (`#f7f7f4`), alternando com o lilás-acinzentado (`#ebe9f4`) e fechando em escuro (`#17151b`). Títulos editoriais em serifa fina, texto em Archivo.
 
 ### Paleta — NÃO mudar
 
@@ -44,17 +44,21 @@ Não introduzir cores fora da paleta (nada de azul cobalto, rosa, laranja etc.).
 
 1. **Ícones: sempre chevrons, nunca flechas.** Use `ChevronRight`/`ChevronLeft`/`ChevronDown` do lucide. Nada de `→ ← ↓ ↗` nem `ArrowRight`/`ArrowUpRight`/`ArrowLeft`.
 2. **Use ícones** (lucide-react) para dar apoio visual a botões, serviços, redes sociais etc.
-3. **Nada pode tampar o nome "MORZEN" no hero.** Os blocos isométricos ficam empilhados *em cima* da palavra, apoiados no topo das letras; cubos soltos e esferas ficam fora das letras.
-4. **Blocos isométricos precisam ter significado** — representam "os building blocks da web" (DB, API, AUTH, UI, DATA + bloco MZ encaixando no topo). Nada de cubo mágico/caixote aleatório.
+3. **Hero sem efeito de hover com código** (testado e rejeitado) e sem animação ao rolar para fora. Só as nuvens se movem.
+4. **Sem faixa de palavras correndo abaixo do hero e sem "MORZEN" gigante no rodapé** (removidos a pedido).
 5. **Sem estrela decorativa (sparkle) solta** ao lado de elementos.
 6. **Fotos dos fundadores (Jean e Diego) sem filtro/tinta roxa.** Tinta roxa só em imagens decorativas, nunca nas fotos de pessoas.
 7. **Projetos: o foco é a capacidade, não o cliente.** A seção responde "O que fazemos?": *conseguimos fazer landing pages*, *conseguimos fazer apps iOS*. O projeto real aparece só como "Exemplo · …".
    - Ana Júlia Advogada (https://anajuliavilelaadvogada.com/) → **landing page**.
    - EOS Fit (https://eosfit.com.br/) → **app iOS** (mostrar dentro de um iPhone).
-8. **Seção de projetos = cards empilhados que vão passando no scroll** (sticky stack: o card de trás encolhe/escurece quando o próximo chega), fundo roxo da marca.
+   - Bélier (https://jeanpatricksm.github.io/CREDSAN/) → **landing page** de cliente real.
+   - Grimo → rede social para leitores (exemplo de app/produto).
+   - Ritma → **sistema** para clínicas, produto próprio da Morzen (não é cliente).
+8. **Seção de projetos = arco de cartazes** (`project-arc.tsx`): arrasta, gira sozinho quando visível, nome grande do projeto embaixo. **Prints de landing ficam só num card arredondado, nunca dentro de moldura de navegador** (sem bolinhas/barra de URL) na home.
 9. **Cards de escolha no formulário precisam deixar claro o que é a imagem** — usar moldura de janela de navegador (barra + URL) e uma linha explicando o tipo ("Site / landing page · ex.: …"). Nada de arcos que cortam a imagem.
 10. **Navbar numa linha só**: logo + selo, menu em pill com indicador deslizante, status "Construindo ao vivo" e botão preto. Fica fixa com blur ao rolar.
-11. Não inventar clientes, depoimentos, números ou métricas. Só usar o que existe (Ana Júlia, EOS Fit, fundadores).
+11. Não inventar clientes, depoimentos, números ou métricas. Só usar o que existe (Ana Júlia, Bélier, EOS Fit, Grimo, Ritma, fundadores). O dashboard da home é marcado como "painel ilustrativo".
+    Rodapé: só razão social + CNPJ (Morzen Tecnologia Ltda · 70.111.496/0001-56); endereço e telefone do CNPJ são fiscais e não aparecem.
 12. Sempre conferir o resultado no navegador (screenshot) antes de dizer que está pronto — inclusive se nada sobrepõe texto.
 13. Mocks/protótipos em HTML vão em `mocks/`.
 14. Copy em português do Brasil.
@@ -65,7 +69,7 @@ Não introduzir cores fora da paleta (nada de azul cobalto, rosa, laranja etc.).
 - Nada de bibliotecas pesadas: antes de adicionar uma dependência, veja se dá para resolver com CSS/HTML nativo (ex.: menu mobile é `<dialog>`).
 - Animações ligadas a mouse/scroll atualizam variáveis CSS ou `style` direto, limitadas por `requestAnimationFrame` — nunca `setState` a cada evento.
 - O `<h1>` do hero não pode começar invisível (prejudica LCP); animação de entrada só em elementos secundários.
-- Conteúdo que troca sozinho (órbita do manifesto) para quando a pessoa interage e respeita `prefers-reduced-motion`.
+- Conteúdo que troca sozinho (abas de serviços, pilha de landings, arco de projetos) para quando a pessoa interage e respeita `prefers-reduced-motion`. Loops de animação só rodam com a seção visível (IntersectionObserver).
 - Imagens: webp, com `width`/`height` e `loading="lazy"` abaixo da dobra; fotos redimensionadas para o tamanho exibido (~420px de largura para retratos).
 - Sem sourcemaps no build de produção.
 - Ao mudar conteúdo, atualize `LAST_MODIFIED` em `scripts/postbuild.mjs` (sitemap).
@@ -75,8 +79,8 @@ Não introduzir cores fora da paleta (nada de azul cobalto, rosa, laranja etc.).
 - `index.html` + `src/main.tsx` — entrada, rotas (`preact-iso`) e função `prerender`.
 - `src/lib/head.ts` — title/description/canonical/OG/Twitter/robots por rota (SEO). `src/lib/seo.ts` e `src/lib/services.ts` — dados.
 - `src/styles/mz.css` — todos os estilos (classes `mz-*`).
-- `src/components/` — `navbar.tsx` (menu mobile em `<dialog>` nativo), `iso.tsx` (cubos isométricos), `brand-icons.tsx`.
-- `src/pages/home/*` — home (hero, manifesto em órbita, cards de projetos).
+- `src/components/` — `navbar.tsx` (menu mobile em `<dialog>` nativo), `footer.tsx` (prop `dark` na home), `brand-icons.tsx`.
+- `src/pages/home/*` — home: `hero.tsx` + `sky-clouds.ts` (nuvens WebGL), `services-tabs.tsx`, `dashboard-illustration.tsx`, `project-arc.tsx`, `process.tsx` (linha do tempo), `use-scroll-progress.ts` (variáveis `--v`/`--f` de scroll), `index.tsx` (fundadores, dúvidas, fechamento).
 - `src/pages/service.tsx` — páginas `/servicos/:slug` (JSON-LD Service/FAQ/Breadcrumb).
 - `src/pages/new-project/*` — formulário; pontuação em `qualify.ts`, opções em `projects.ts`.
 - `src/pages/not-found.tsx` — 404.
