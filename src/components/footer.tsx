@@ -2,9 +2,9 @@ import { Github, Instagram, Linkedin } from "@/components/brand-icons";
 import { socialProfiles } from "@/lib/seo";
 import { services } from "@/lib/services";
 
-export function Footer() {
+export function Footer({ dark = false }: { dark?: boolean }) {
   return (
-    <footer className="mz-footer">
+    <footer className={`mz-footer${dark ? " is-dark" : ""}`}>
       <div className="mz-wrap mz-footer-inner">
         <div className="mz-footer-brand">
           <a className="mz-brand" href="/" aria-label="Morzen, página inicial">
@@ -56,8 +56,8 @@ export function Footer() {
       </div>
 
       <div className="mz-wrap mz-footer-copy">
-        <span>© {new Date().getFullYear()} Morzen · Software sob medida, construído em público.</span>
-        <span>Vale do Paraíba, SP · Brasil</span>
+        <span>© {new Date().getFullYear()} Morzen Tecnologia Ltda · CNPJ 70.111.496/0001-56</span>
+        <span>Software sob medida, construído em público · Vale do Paraíba, SP</span>
       </div>
     </footer>
   );

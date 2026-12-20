@@ -8,7 +8,7 @@ const require = createRequire(import.meta.url);
 const dist = new URL("../dist/", import.meta.url);
 const SITE = "https://morzen.com.br";
 // Atualize quando o conteúdo das páginas mudar.
-const LAST_MODIFIED = "2026-11-21";
+const LAST_MODIFIED = "2026-12-20";
 
 // services.ts é TypeScript; extraímos slug e title por bloco de objeto para não depender da ordem das propriedades.
 const servicesSrc = await readFile(new URL("../src/lib/services.ts", import.meta.url), "utf8");

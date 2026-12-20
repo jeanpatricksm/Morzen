@@ -1,6 +1,8 @@
 import { ChevronRight } from "lucide-preact";
+import { useEffect, useRef } from "preact/hooks";
 import { Github, Instagram, Linkedin } from "@/components/brand-icons";
 import { socialProfiles } from "@/lib/seo";
+import { startSkyClouds } from "./sky-clouds";
 
 const SOCIALS = [
   { label: "Instagram", href: socialProfiles.instagram, icon: Instagram },
@@ -9,10 +11,25 @@ const SOCIALS = [
 ];
 
 export function Hero() {
+  const heroRef = useRef<HTMLElement>(null);
+  const imgRef = useRef<HTMLImageElement>(null);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+
+  // nuvens animadas por cima da foto; com movimento reduzido fica só a foto
+  useEffect(() => {
+    const hero = heroRef.current;
+    const img = imgRef.current;
+    const canvas = canvasRef.current;
+    if (!hero || !img || !canvas) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    return startSkyClouds(canvas, img, hero);
+  }, []);
+
   return (
-    <section className="mz-hero" aria-labelledby="hero-title">
+    <section ref={heroRef} className="mz-hero" aria-labelledby="hero-title">
       <div className="mz-hero-bg" aria-hidden="true">
-        <img src="/art/codex-sky.webp" alt="" width={1600} height={894} decoding="async" fetchPriority="high" />
+        <img ref={imgRef} src="/art/codex-sky.webp" alt="" width={1600} height={894} decoding="async" fetchPriority="high" />
+        <canvas ref={canvasRef} className="mz-hero-clouds" />
         <div className="mz-hero-veil" />
         {/* refração do liquid glass (usada só onde o navegador aceita backdrop-filter com url()) */}
         <svg className="mz-glass-defs" width="0" height="0" focusable="false">
