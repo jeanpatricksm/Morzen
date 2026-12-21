@@ -56,7 +56,7 @@ Não introduzir cores fora da paleta (nada de azul cobalto, rosa, laranja etc.).
    - Ritma → **sistema** para clínicas, produto próprio da Morzen (não é cliente).
 8. **Seção de projetos = arco de cartazes** (`project-arc.tsx`): arrasta, gira sozinho quando visível, nome grande do projeto embaixo. **Prints de landing ficam só num card arredondado, nunca dentro de moldura de navegador** (sem bolinhas/barra de URL).
 9. **Cards de escolha no formulário precisam deixar claro o que é a imagem** — uma linha explicando o tipo ("Site / landing page · ex.: …") e o mesmo visual das abas de serviço da home (print em card arredondado, painel ilustrativo, iPhone). Sem moldura de navegador.
-10. **Navbar numa linha só**: logo + selo, menu em pill com indicador deslizante, status "Construindo ao vivo" e botão preto. Fica fixa com blur ao rolar.
+10. **Navbar em cápsula** (referência do dono: enxovaly.com): no topo é larga e sem fundo; ao rolar encolhe para uma cápsula de vidro flutuante (920px) com logo, menu e botão preto. Sem o selo "Construindo ao vivo" na navbar (removido a pedido). Seções com `z-index` alto por dentro precisam de `isolation: isolate` para não passar por cima dela.
 11. Não inventar clientes, depoimentos, números ou métricas. Só usar o que existe (Ana Júlia, Bélier, EOS Fit, Grimo, Ritma, fundadores). O dashboard da home é marcado como "painel ilustrativo".
     Rodapé: só razão social + CNPJ (Morzen Tecnologia Ltda · 70.111.496/0001-56); endereço e telefone do CNPJ são fiscais e não aparecem.
 12. Sempre conferir o resultado no navegador (screenshot) antes de dizer que está pronto — inclusive se nada sobrepõe texto.

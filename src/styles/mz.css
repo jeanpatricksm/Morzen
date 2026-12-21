@@ -213,34 +213,63 @@ button {
   box-shadow: 0 14px 32px -10px rgba(23, 21, 27, 0.42);
 }
 
-/* ---------- navbar (estilo Codex: limpa e transparente no hero, fosca ao rolar) ---------- */
+/* ---------- navbar: larga e sem fundo no topo; ao rolar encolhe para uma cápsula de vidro ---------- */
 .mz-header {
   position: fixed;
-  top: 0;
+  top: 14px;
   left: 0;
   right: 0;
   z-index: 60;
-  border-bottom: 1px solid transparent;
-  background: transparent;
-  transition: background-color 0.28s var(--mz-ease), border-color 0.28s var(--mz-ease);
-}
-
-.mz-header.is-stuck {
-  background: rgba(247, 247, 244, 0.94);
-  backdrop-filter: blur(20px) saturate(1.4);
-  -webkit-backdrop-filter: blur(20px) saturate(1.4);
-  border-bottom-color: var(--mz-hair);
+  padding: 0 24px;
+  pointer-events: none; /* os lados da cápsula não bloqueiam a página */
 }
 
 .mz-bar {
-  max-width: 1280px;
+  position: relative;
+  max-width: 1232px;
   margin: 0 auto;
-  height: 68px;
-  padding: 0 28px;
+  height: 58px;
+  padding: 0 9px 0 18px;
   display: grid;
   grid-template-columns: 1fr auto 1fr;
   align-items: center;
   gap: 16px;
+  border-radius: 999px;
+  pointer-events: auto;
+  transition: max-width 0.45s cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+.mz-header.is-stuck .mz-bar {
+  max-width: 920px;
+}
+
+/* o vidro fica num pseudo-elemento para aparecer só com opacity/transform */
+.mz-bar::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: rgba(255, 255, 255, 0.66);
+  -webkit-backdrop-filter: blur(28px) saturate(1.5);
+  backdrop-filter: blur(28px) saturate(1.5);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.6),
+    0 0 0 1px rgba(32, 24, 53, 0.06),
+    0 16px 36px -18px rgba(32, 24, 53, 0.34);
+  opacity: 0;
+  transform: scale(0.97);
+  transform-origin: 50% 0;
+  pointer-events: none;
+  transition: opacity 0.35s var(--mz-ease), transform 0.35s var(--mz-ease);
+}
+
+.mz-header.is-stuck .mz-bar::before {
+  opacity: 1;
+  transform: none;
+}
+
+.mz-bar > * {
+  position: relative;
 }
 
 .mz-brand {
@@ -290,10 +319,6 @@ button {
   transition: background-color 0.18s var(--mz-ease), color 0.18s var(--mz-ease);
 }
 
-.mz-header.is-stuck .mz-menu a {
-  color: var(--mz-muted);
-}
-
 .mz-menu a:hover,
 .mz-menu a:focus-visible {
   color: var(--mz-ink);
@@ -306,7 +331,7 @@ button {
 }
 
 .mz-header.is-stuck .mz-menu a.is-active {
-  background: var(--mz-paper-2);
+  background: rgba(100, 69, 216, 0.12);
 }
 
 .mz-bar-right {
@@ -316,36 +341,9 @@ button {
   gap: 10px;
 }
 
-.mz-live-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding: 9px 15px;
-  border-radius: 999px;
-  background: var(--mz-surface);
-  color: var(--mz-ink);
-  border: 1px solid rgba(23, 21, 27, 0.08);
-  font-size: 13px;
-  font-weight: 500;
-  line-height: 1;
-  white-space: nowrap;
-  transition: background-color 0.2s var(--mz-ease), border-color 0.2s var(--mz-ease);
-}
-
-.mz-live-pill:hover {
-  background: var(--mz-paper-2);
-  border-color: var(--mz-hair-strong);
-}
-
-.mz-live-pill i {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--mz-violet);
-}
-
 .mz-nav-cta {
-  padding: 10px 18px;
+  min-height: 40px;
+  padding: 0 18px;
   font-size: 13.5px;
 }
 
@@ -437,11 +435,6 @@ button {
   margin-top: auto;
   display: grid;
   gap: 12px;
-}
-
-.mz-live-pill.is-drawer {
-  justify-self: start;
-  background: var(--mz-paper-2);
 }
 
 /* ---------- hero full-bleed atmosférico (estilo Codex) ---------- */
@@ -590,8 +583,7 @@ button {
   overflow: hidden;
 }
 
-.mz-glass,
-.mz-header.is-hero-top .mz-bar-right > .mz-live-pill {
+.mz-glass {
   position: relative;
   isolation: isolate;
   background:
@@ -610,8 +602,7 @@ button {
 }
 
 /* brilho da borda superior, como luz batendo no vidro */
-.mz-glass::after,
-.mz-header.is-hero-top .mz-bar-right > .mz-live-pill::after {
+.mz-glass::after {
   content: "";
   position: absolute;
   inset: 1px;
@@ -619,12 +610,6 @@ button {
   border-radius: inherit;
   pointer-events: none;
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.4), rgba(255, 255, 255, 0) 50%);
-}
-
-.mz-header.is-hero-top .mz-bar-right > .mz-live-pill:hover {
-  background:
-    linear-gradient(160deg, rgba(255, 255, 255, 0.62), rgba(255, 255, 255, 0.3) 55%, rgba(255, 255, 255, 0.42)),
-    rgba(247, 247, 244, 0.16);
 }
 
 /* botão principal: vidro claro e mais opaco, para continuar sendo a ação principal */
@@ -947,7 +932,7 @@ button {
 }
 
 .mz-home section {
-  scroll-margin-top: 84px;
+  scroll-margin-top: 0; /* a navbar flutua; o respiro vem do padding da seção */
 }
 
 /* ---------- hero: nuvens animadas + entrada suave ---------- */
@@ -997,7 +982,8 @@ button {
 }
 
 .mz-header {
-  animation: mz-fdn 0.9s 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  /* "backwards": com "both" a animação segue ativa no fim e o blur da cápsula deixa de ver a página */
+  animation: mz-fdn 0.9s 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
 }
 
 .mz-hero-icon {
@@ -1587,6 +1573,7 @@ button {
 /* ---------- projetos: arco de cartazes ---------- */
 .mz-arc {
   position: relative;
+  isolation: isolate; /* os cartazes usam z-index até 100; sem isso passam por cima da navbar */
   height: 1128px;
   overflow: hidden;
   background: var(--mz-paper);
@@ -3439,10 +3426,6 @@ button {
 }
 
 @media (max-width: 1080px) {
-  .mz-live-pill {
-    display: none;
-  }
-
   .mz-np {
     display: block;
   }
@@ -3480,9 +3463,14 @@ button {
     padding-inline: 18px;
   }
 
+  .mz-header {
+    top: 10px;
+    padding: 0 12px;
+  }
+
   .mz-bar {
-    height: 60px;
-    padding: 0 16px;
+    height: 56px;
+    padding: 0 8px 0 14px;
     grid-template-columns: 1fr auto;
   }
 
@@ -3551,7 +3539,7 @@ button {
   }
 
   .mz-nav-cta {
-    padding: 9px 14px;
+    padding: 0 14px;
   }
 
   .mz-opts,
@@ -3593,6 +3581,11 @@ button {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .mz-bar,
+  .mz-bar::before {
+    transition: none;
+  }
+
   .mz-svc-back,
   .mz-hero-bg,
   .mz-header,
