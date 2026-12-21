@@ -152,7 +152,7 @@ export function FormQualifyStep({
 
   return (
     <div className="mz-step" key={step}>
-      <p className="mz-kicker">Etapa {String(step).padStart(2, "0")}</p>
+      <p className="mz-eyebrow">Etapa {String(step).padStart(2, "0")}</p>
       <h2 ref={headingRef} tabIndex={-1}>
         {copy[step].title}
       </h2>

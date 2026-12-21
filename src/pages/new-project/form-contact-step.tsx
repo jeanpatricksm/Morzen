@@ -153,7 +153,7 @@ export function FormContactStep({
 
   return (
     <form className="mz-step" onSubmit={handleFormSubmit}>
-      <p className="mz-kicker">Etapa 05</p>
+      <p className="mz-eyebrow">Etapa 05</p>
       <h2 ref={headingRef} tabIndex={-1}>
         Para onde a gente responde?
       </h2>

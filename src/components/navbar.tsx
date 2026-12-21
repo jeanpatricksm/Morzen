@@ -3,6 +3,7 @@ import type { TargetedMouseEvent } from "preact";
 import { useEffect, useRef, useState } from "preact/hooks";
 import { useLocation } from "preact-iso";
 import { socialProfiles } from "@/lib/seo";
+import { getService } from "@/lib/services";
 
 interface NavLink {
   id: string;
@@ -22,7 +23,9 @@ const LINKS: NavLink[] = [
 export function Navbar() {
   const { path: pathname } = useLocation();
   const isHome = pathname === "/";
-  const [stuck, setStuck] = useState(!isHome);
+  // páginas que abrem com o céu: a navbar começa transparente
+  const hasSky = isHome || Boolean(getService(pathname.replace("/servicos/", "")));
+  const [stuck, setStuck] = useState(!hasSky);
   const [active, setActive] = useState("inicio");
   const dialogRef = useRef<HTMLDialogElement>(null);
 
@@ -35,7 +38,7 @@ export function Navbar() {
 
     const update = () => {
       frame = 0;
-      const nextStuck = !isHome || window.scrollY > 36;
+      const nextStuck = !hasSky || window.scrollY > 36;
       setStuck((prev) => (prev === nextStuck ? prev : nextStuck));
 
       if (!isHome) return;
@@ -57,7 +60,7 @@ export function Navbar() {
       cancelAnimationFrame(frame);
       window.removeEventListener("scroll", onScroll);
     };
-  }, [isHome]);
+  }, [isHome, hasSky]);
 
   if (pathname === "/new_project") return null;
 
@@ -87,7 +90,7 @@ export function Navbar() {
   };
 
   return (
-    <header className={`mz-header ${stuck || !isHome ? "is-stuck" : "is-hero-top"}`}>
+    <header className={`mz-header ${stuck || !hasSky ? "is-stuck" : "is-hero-top"}`}>
       <div className="mz-bar">
         <a
           className="mz-brand"

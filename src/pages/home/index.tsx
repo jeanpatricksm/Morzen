@@ -1,5 +1,5 @@
 import { ChevronDown, ChevronRight } from "lucide-preact";
-import { Github, Instagram, Linkedin } from "@/components/brand-icons";
+import { Closing } from "@/components/closing";
 import { Footer } from "@/components/footer";
 import { areaServed, defaultDescription, siteName, siteUrl, socialProfiles } from "@/lib/seo";
 import { services } from "@/lib/services";
@@ -54,9 +54,9 @@ const FAQ = (() => {
 const FOUNDERS = [
   {
     name: "Jean Patrick",
-    image: "/jean_about_pic.webp",
-    width: 420,
-    height: 424,
+    image: "/jean_about_pic",
+    width: 1280,
+    height: 1292,
     alt: "Foto de Jean Patrick, fundador da Morzen",
     pos: "46% 60%",
     role: "Produto & interface",
@@ -65,9 +65,9 @@ const FOUNDERS = [
   },
   {
     name: "Diego Rezende",
-    image: "/diego_about_pic.webp",
-    width: 420,
-    height: 525,
+    image: "/diego_about_pic",
+    width: 1280,
+    height: 1600,
     alt: "Foto de Diego Rezende, fundador da Morzen",
     pos: "50% 30%",
     role: "Tecnologia & execução",
@@ -112,7 +112,9 @@ export function Home() {
                 <figure key={founder.name} data-v>
                   <div className="mz-fd-photo">
                     <img
-                      src={founder.image}
+                      src={`${founder.image}-1280.webp`}
+                      srcset={`${founder.image}-720.webp 720w, ${founder.image}-1280.webp 1280w`}
+                      sizes="(max-width: 900px) 100vw, 640px"
                       alt={founder.alt}
                       width={founder.width}
                       height={founder.height}
@@ -167,41 +169,10 @@ export function Home() {
           </div>
         </section>
 
-        {/* FECHAMENTO — céu invertido, continua no rodapé escuro */}
-        <section className="mz-end" id="contato" aria-labelledby="close-title">
-          <div className="mz-end-sky" aria-hidden="true">
-            <img src="/art/codex-sky.webp" alt="" width={1600} height={894} loading="lazy" decoding="async" />
-          </div>
-          <div className="mz-wrap mz-end-inner">
-            <h2 id="close-title">Acompanhe nossa construção.</h2>
-            <p className="mz-lead">
-              Bastidores, aprendizados, rotina e projetos reais. Entre na conversa pelas redes ou conte o que o seu
-              negócio precisa resolver.
-            </p>
-            <div className="mz-end-actions">
-              <a className="mz-pill-btn is-light" href="/new_project">
-                Conversar sobre um projeto <ChevronRight aria-hidden="true" />
-              </a>
-              <ul className="mz-end-social" aria-label="Redes da Morzen">
-                <li>
-                  <a href={socialProfiles.instagram} target="_blank" rel="noopener noreferrer">
-                    <Instagram aria-hidden="true" /> Instagram
-                  </a>
-                </li>
-                <li>
-                  <a href={socialProfiles.linkedin} target="_blank" rel="noopener noreferrer">
-                    <Linkedin aria-hidden="true" /> LinkedIn
-                  </a>
-                </li>
-                <li>
-                  <a href={socialProfiles.github} target="_blank" rel="noopener noreferrer">
-                    <Github aria-hidden="true" /> GitHub
-                  </a>
-                </li>
-              </ul>
-            </div>
-          </div>
-        </section>
+        <Closing
+          title="Acompanhe nossa construção."
+          text="Bastidores, aprendizados, rotina e projetos reais. Entre na conversa pelas redes ou conte o que o seu negócio precisa resolver."
+        />
       </main>
 
       <Footer dark />

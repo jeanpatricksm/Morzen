@@ -1,6 +1,8 @@
 export interface Service {
   slug: string;
   title: string;
+  /** Nome curto do serviço: abas da home, rodapé e links. */
+  label: string;
   shortTitle: string;
   description: string;
   introduction: string;
@@ -13,6 +15,7 @@ export const services: Service[] = [
   {
     slug: "sites-e-landing-pages",
     title: "Sites profissionais e landing pages",
+    label: "Sites e landing pages",
     shortTitle: "Presença digital",
     description:
       "Criação de sites profissionais e landing pages claros, responsivos e alinhados à identidade e aos objetivos do seu negócio.",
@@ -55,6 +58,7 @@ export const services: Service[] = [
   {
     slug: "dashboards-e-interfaces",
     title: "Dashboards e painéis de indicadores",
+    label: "Dashboards e painéis",
     shortTitle: "Operação mais clara",
     description:
       "Dashboards sob medida, uma alternativa ao Power BI, que organizam os indicadores da empresa e apoiam decisões mais claras.",
@@ -92,6 +96,7 @@ export const services: Service[] = [
   {
     slug: "sistemas-internos",
     title: "Sistemas para empresas e sistemas de gestão",
+    label: "Sistemas de gestão",
     shortTitle: "Processos que fluem",
     description:
       "Sistemas de gestão para empresas que substituem planilhas de controle, reduzem improvisos e tornam processos mais simples de acompanhar.",
@@ -134,6 +139,7 @@ export const services: Service[] = [
   {
     slug: "aplicativos-e-produtos-digitais",
     title: "Desenvolvimento de aplicativos e MVPs",
+    label: "Aplicativos e MVPs",
     shortTitle: "Produtos para crescer",
     description:
       "Desenvolvimento de aplicativos e MVPs pensados para validar uma ideia, evoluir com o uso e acompanhar o negócio.",
