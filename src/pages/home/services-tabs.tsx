@@ -6,10 +6,10 @@ import { DashboardIllustration } from "./dashboard-illustration";
 // Abas de serviços: cada aba mostra um exemplo real (ou um painel ilustrativo) e o que entregamos.
 // Elas trocam sozinhas até a pessoa escolher uma; com movimento reduzido ficam paradas.
 const TABS = [
-  { slug: "sites-e-landing-pages", label: "Sites e landing pages", kicker: "Web · Presença digital" },
-  { slug: "dashboards-e-interfaces", label: "Dashboards e painéis", kicker: "Painel sob medida · Visão operacional" },
-  { slug: "sistemas-internos", label: "Sistemas de gestão", kicker: "Operação · Gestão sob medida" },
-  { slug: "aplicativos-e-produtos-digitais", label: "Aplicativos e MVPs", kicker: "Mobile · Produtos digitais" },
+  { slug: "sites-e-landing-pages", kicker: "Web · Presença digital" },
+  { slug: "dashboards-e-interfaces", kicker: "Painel sob medida · Visão operacional" },
+  { slug: "sistemas-internos", kicker: "Operação · Gestão sob medida" },
+  { slug: "aplicativos-e-produtos-digitais", kicker: "Mobile · Produtos digitais" },
 ];
 
 const LANDINGS = [
@@ -82,16 +82,23 @@ function LandingDeck({ active, onUserPick }: { active: boolean; onUserPick: () =
   );
 }
 
-function Visual({ index, active, onUserPick }: { index: number; active: boolean; onUserPick: () => void }) {
-  if (index === 0) return <LandingDeck active={active} onUserPick={onUserPick} />;
-  if (index === 1)
+interface VisualProps {
+  slug: string;
+  active: boolean;
+  onUserPick?: () => void;
+}
+
+/** Exemplo visual de cada serviço (abas da home e páginas /servicos/:slug). */
+export function ServiceVisual({ slug, active, onUserPick = () => {} }: VisualProps) {
+  if (slug === "sites-e-landing-pages") return <LandingDeck active={active} onUserPick={onUserPick} />;
+  if (slug === "dashboards-e-interfaces")
     return (
       <div className="mz-vis mz-vis-db" style={{ background: "#c8b9ff" }}>
         <DashboardIllustration />
         <p className="mz-vis-cap">Painel ilustrativo · visão operacional</p>
       </div>
     );
-  if (index === 2)
+  if (slug === "sistemas-internos")
     return (
       <div className="mz-vis" style={{ background: "#201835", color: "#f7f7f4" }}>
         <div className="mz-shot">
@@ -223,7 +230,7 @@ export function ServicesTabs() {
               className={`mz-tab${i === tab ? " is-on" : ""}`}
               onClick={() => choose(i)}
             >
-              {t.label}
+              {services.find((s) => s.slug === t.slug)!.label}
               <b aria-hidden="true">
                 <i />
               </b>
@@ -244,7 +251,7 @@ export function ServicesTabs() {
                 inert={i !== tab}
                 className={`mz-pan${i === tab ? " is-on" : ""}`}
               >
-                <Visual index={i} active={i === tab} onUserPick={() => setUser(true)} />
+                <ServiceVisual slug={t.slug} active={i === tab} onUserPick={() => setUser(true)} />
                 <div className="mz-pan-copy">
                   <p className="mz-eyebrow">{t.kicker}</p>
                   <h3>{s.title}</h3>

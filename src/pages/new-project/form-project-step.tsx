@@ -1,6 +1,7 @@
 import { Check, CircleHelp, Globe, LayoutDashboard, type LucideIcon, Smartphone } from "lucide-preact";
 import { useEffect, useRef } from "preact/hooks";
 import { type Project, projects, unknownProject } from "./projects";
+import { DashboardIllustration } from "@/pages/home/dashboard-illustration";
 import { StepNav } from "./step-nav";
 
 const ICONS: Record<string, LucideIcon> = {
@@ -9,6 +10,24 @@ const ICONS: Record<string, LucideIcon> = {
   "2": Smartphone,
   unknown: CircleHelp,
 };
+
+/** Exemplo visual de cada opção, no mesmo estilo das abas de serviço da home. */
+function OptionVisual({ id }: { id: string }) {
+  if (id === "0")
+    return (
+      <span className="mz-opt-shot">
+        <img src="/projects/landing-ana-julia.webp" alt="" width={1440} height={900} decoding="async" />
+      </span>
+    );
+  if (id === "1") return <DashboardIllustration decorative />;
+  if (id === "2")
+    return (
+      <span className="mz-opt-phone">
+        <img src="/projects/app-eos-fit.webp" alt="" width={780} height={1688} decoding="async" />
+      </span>
+    );
+  return <CircleHelp />;
+}
 
 interface ProjectSelectionStepProps {
   onProjectSelect: (project: Project) => void;
@@ -44,7 +63,7 @@ export function FormProjectStep({
 
   return (
     <div className="mz-step">
-      <p className="mz-kicker">Etapa 01</p>
+      <p className="mz-eyebrow">Etapa 01</p>
       <h2 ref={headingRef} tabIndex={-1}>
         O que você quer construir?
       </h2>
@@ -74,27 +93,9 @@ export function FormProjectStep({
                     checked={selected}
                     onChange={() => onProjectSelect(project)}
                   />
-                  {project.imageSrc ? (
-                    <span className="mz-win">
-                      <span className="mz-chrome" aria-hidden="true">
-                        <i />
-                        <i />
-                        <i />
-                        <span>{project.url}</span>
-                      </span>
-                      <img
-                        src={project.imageSrc}
-                        alt={project.imageAlt}
-                        width={project.imageWidth}
-                        height={project.imageHeight}
-                        decoding="async"
-                      />
-                    </span>
-                  ) : (
-                    <span className="mz-win is-q" aria-hidden="true">
-                      <CircleHelp />
-                    </span>
-                  )}
+                  <span className={`mz-opt-vis is-${project.id}`} aria-hidden="true">
+                    <OptionVisual id={project.id} />
+                  </span>
                   <span className="t">
                     <Icon aria-hidden="true" />
                     {project.title}

@@ -27,7 +27,7 @@ export function Footer({ dark = false }: { dark?: boolean }) {
           <ul>
             {services.map((service) => (
               <li key={service.slug}>
-                <a href={`/servicos/${service.slug}`}>{service.shortTitle}</a>
+                <a href={`/servicos/${service.slug}`}>{service.label}</a>
               </li>
             ))}
           </ul>
