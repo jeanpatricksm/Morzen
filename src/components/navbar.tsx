@@ -3,7 +3,6 @@ import type { TargetedMouseEvent } from "preact";
 import { useEffect, useRef, useState } from "preact/hooks";
 import { useLocation } from "preact-iso";
 import { socialProfiles } from "@/lib/seo";
-import { getService } from "@/lib/services";
 
 interface NavLink {
   id: string;
@@ -23,9 +22,8 @@ const LINKS: NavLink[] = [
 export function Navbar() {
   const { path: pathname } = useLocation();
   const isHome = pathname === "/";
-  // páginas que abrem com o céu: a navbar começa transparente
-  const hasSky = isHome || Boolean(getService(pathname.replace("/servicos/", "")));
-  const [stuck, setStuck] = useState(!hasSky);
+  // no topo a navbar é larga e sem fundo; ao rolar vira a cápsula de vidro
+  const [stuck, setStuck] = useState(false);
   const [active, setActive] = useState("inicio");
   const dialogRef = useRef<HTMLDialogElement>(null);
 
@@ -38,7 +36,7 @@ export function Navbar() {
 
     const update = () => {
       frame = 0;
-      const nextStuck = !hasSky || window.scrollY > 36;
+      const nextStuck = window.scrollY > 24;
       setStuck((prev) => (prev === nextStuck ? prev : nextStuck));
 
       if (!isHome) return;
@@ -60,7 +58,7 @@ export function Navbar() {
       cancelAnimationFrame(frame);
       window.removeEventListener("scroll", onScroll);
     };
-  }, [isHome, hasSky]);
+  }, [isHome]);
 
   if (pathname === "/new_project") return null;
 
@@ -90,7 +88,7 @@ export function Navbar() {
   };
 
   return (
-    <header className={`mz-header ${stuck || !hasSky ? "is-stuck" : "is-hero-top"}`}>
+    <header className={`mz-header ${stuck ? "is-stuck" : ""}`}>
       <div className="mz-bar">
         <a
           className="mz-brand"
@@ -125,15 +123,6 @@ export function Navbar() {
         </nav>
 
         <div className="mz-bar-right">
-          <a
-            className="mz-live-pill"
-            href={socialProfiles.instagram}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <i aria-hidden="true" />
-            Construindo ao vivo
-          </a>
           <a className="mz-btn mz-nav-cta" href="/new_project">
             <span className="mz-cta-full">Iniciar projeto</span>
             <span className="mz-cta-short" aria-hidden="true">
@@ -181,10 +170,6 @@ export function Navbar() {
               ))}
             </nav>
             <div className="mz-drawer-foot">
-              <span className="mz-live-pill is-drawer">
-                <i aria-hidden="true" />
-                Construindo ao vivo
-              </span>
               <a className="mz-btn" href="/new_project" onClick={closeMenu}>
                 Conversar sobre um projeto <ChevronRight aria-hidden="true" />
               </a>
